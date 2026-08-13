@@ -14,6 +14,12 @@ import PillNav from './components/PillNav'
 import LiquidFilterPill from './components/LiquidFilterPill'
 import './App.css'
 
+const poorDevice = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent)
+
+if (poorDevice && typeof document !== 'undefined') {
+  document.documentElement.classList.add('is-android')
+}
+
 const Scene = lazy(() => import('./components/Scene'))
 
 const NAV_LINKS = [
@@ -228,7 +234,7 @@ function Hero() {
     <section className="hero" id="top">
       <div className="hero__scene" aria-hidden="true">
         <Suspense fallback={null}>
-          <Scene />
+          {!poorDevice && <Scene />}
         </Suspense>
       </div>
       <div className="hero__veil" aria-hidden="true" />
@@ -361,7 +367,8 @@ function About() {
   return (
     <section className="section section--about" id="about">
       <div className="about__backdrop" aria-hidden="true">
-        <Topography
+        {!poorDevice && (
+          <Topography
           lowColor="#0b0f2e"
           midColor="#22d3ee"
           highColor="#8b7bff"
@@ -381,6 +388,7 @@ function About() {
           grainIntensity={0.04}
           mouseInteraction={false}
         />
+        )}
       </div>
       <div className="section__inner">
         <div className="section__head" data-reveal>
@@ -483,7 +491,8 @@ function Programs() {
   return (
     <section className="section section--alt section--programs" id="programs">
       <div className="programs__backdrop" aria-hidden="true">
-        <Ferrofluid
+        {!poorDevice && (
+          <Ferrofluid
           colors={FLUID_COLORS}
           speed={0.4}
           scale={1.6}
@@ -500,6 +509,7 @@ function Programs() {
           mouseRadius={0.28}
           mouseDampening={0.12}
         />
+        )}
       </div>
       <div className="section__inner">
         <div className="section__head" data-reveal>
@@ -573,7 +583,8 @@ function Research() {
   return (
     <section className="section section--research" id="research">
       <div className="research__backdrop" aria-hidden="true">
-        <Lightfall
+        {!poorDevice && (
+          <Lightfall
           colors={['#22d3ee', '#8b7bff', '#ff5ce1']}
           backgroundColor="#0A29FF"
           speed={1}
@@ -591,6 +602,7 @@ function Research() {
           mouseRadius={0.6}
           mouseDampening={0.15}
         />
+        )}
       </div>
       <div className="section__inner">
         <div className="section__head" data-reveal>
@@ -637,7 +649,7 @@ function Contact() {
   return (
     <section className="section section--cta" id="contact">
       <div className="contact__bg" aria-hidden="true">
-        <Threads color={[0.72, 0.62, 1]} amplitude={1} distance={0} enableMouseInteraction />
+        {!poorDevice && <Threads color={[0.72, 0.62, 1]} amplitude={1} distance={0} enableMouseInteraction />}
       </div>
       <div className="section__words" aria-hidden="true">
         <span>BUILD</span>
@@ -710,7 +722,8 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="footer__tunnel" aria-hidden="true">
-        <LightTunnel
+        {!poorDevice && (
+          <LightTunnel
           cableColor="#8b7bff"
           pulseColor="#22d3ee"
           tunnelColor="#5227FF"
@@ -740,9 +753,10 @@ function Footer() {
           mouseInteraction
           mouseStrength={0.08}
         />
+        )}
       </div>
       <div className="footer__orb" aria-hidden="true">
-        <Orb hue={0} hoverIntensity={0.4} rotateOnHover backgroundColor="#0a0c18" />
+        {!poorDevice && <Orb hue={0} hoverIntensity={0.4} rotateOnHover backgroundColor="#0a0c18" />}
       </div>
       <div className="footer__grid">
         <div className="footer__brand">
